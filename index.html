@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>دانشگاه بین‌المللی رایان</title>
+
+    <link rel="icon" type="image/jpeg" href="logo.jpg" />
+    <link rel="apple-touch-icon" href="logo.jpg" />
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+  /* این بخش باعث می‌شود اگر کاربر از منوی مرورگر هم Print را بزند، صفحه کاملاً سفید چاپ شود */
+    @media print {
+        body {
+            display: none !important;
+        }
+    }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div class="splash" id="splash" aria-label="Welcome Screen">
+        <div class="splash-card">
+            <div class="splash-badge">
+                <i class="fas fa-university"></i>
+                <span>خوش آمدید</span>
+            </div>
+            <div class="splash-title">به دانشگاه بین‌المللی رایان خوش آمدید</div>
+            <div class="splash-sub">در حال آماده‌سازی وب‌سایت...</div>
+            <div class="splash-loader" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="images/logo.jpeg" alt="لوگو دانشگاه رایان" />
+                </div>
+                <div class="logo-text">
+                    <span class="logo-text-main" data-i18n="siteNameFa">دانشگاه بین‌المللی رایان</span>
+                    <span class="logo-text-sub" data-i18n="siteNameEn">Rayan International University</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <div class="lang-switch" aria-label="Language Switcher">
+                    <button type="button" class="lang-btn active" data-lang="fa">FA</button>
+                    <button type="button" class="lang-btn" data-lang="ps">PS</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <a href="#contact" class="contact-btn" data-i18n="navContact"><i class="fas fa-phone"></i>  با ما</a>
+                <a href="#registration" data-i18n="navRegistration"><i class="fas fa-user-plus"></i> ثبت‌نام</a>
+
+                <div class="dropdown">
+                    <a class="has-list" href="#faculties" aria-haspopup="true" aria-expanded="false" data-i18n="navFaculties" title="دارای فهرست">
+                        <i class="fas fa-university"></i>
+                        دانشکده‌ها
+                        <span class="list-badge" data-i18n="hasListBadge">فهرست</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.65rem; opacity:0.9;"></i>
+                    </a>
+                    <div class="dropdown-content" role="menu">
+                        <a href="#faculties"><i class="fas fa-gavel"></i> <span data-i18n="facLaw">حقوق و علوم سیاسی</span></a>
+                        <a href="#faculties"><i class="fas fa-laptop-code"></i> <span data-i18n="facCS">کمپیوتر ساینس</span></a>
+                        <a href="#faculties"><i class="fas fa-chalkboard-teacher"></i> <span data-i18n="facEdu">تعلیم و تربیت</span></a>
+                        <a href="#faculties"><i class="fas fa-book"></i> <span data-i18n="facPhilosophy">فلسفه و علوم اسلامی</span></a>
+                        <a href="#faculties"><i class="fas fa-users"></i> <span data-i18n="facSocial">علوم اجتماعی</span></a>
+                        <a href="#faculties"><i class="fas fa-female"></i> <span data-i18n="facWomen">مطالعات زنان</span></a>
+                        <a href="#faculties"><i class="fas fa-quran"></i> <span data-i18n="facSharia">شرعیات</span></a>
+                        <a href="#faculties"><i class="fas fa-chart-line"></i> <span data-i18n="facEconomy">اقتصاد</span></a>
+                        <a href="#faculties"><i class="fas fa-language"></i> <span data-i18n="facLang">زبان و ادبیات</span></a>
+                        <a href="#faculties"><i class="fas fa-newspaper"></i> <span data-i18n="facJournalism">ژورنالیزم</span></a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a class="has-list" href="#org-chart" aria-haspopup="true" aria-expanded="false" data-i18n="navOrg" title="دارای فهرست">
+                        <i class="fas fa-sitemap"></i>
+                        تشکیلات دانشگاه
+                        <span class="list-badge" data-i18n="hasListBadge">فهرست</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.65rem; opacity:0.9;"></i>
+                    </a>
+                    <div class="dropdown-content" role="menu">
+                        <a href="#org-chart"><i class="fas fa-user-tie"></i> <span data-i18n="orgPresident">رئیس و معاونین</span></a>
+                        <a href="#board-members"><i class="fas fa-users"></i> <span data-i18n="orgBoard">هیأت امنا</span></a>
+                        <a href="#faculty-heads"><i class="fas fa-graduation-cap"></i> <span data-i18n="orgHeads">رؤسای دانشکده‌ها</span></a>
+                    </div>
+                </div>
+
+                <a href="#about" data-i18n="navAbout"><i class="fas fa-info-circle"></i> درباره ما</a>
+                <a href="#home" data-i18n="navHome"><i class="fas fa-home"></i> صفحه اصلی</a>
+            </nav>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="mobile-nav-links">
+            <div class="mobile-dropdown-title" data-i18n="mobileLang">زبان</div>
+            <div class="mobile-dropdown-items" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="lang-btn active" data-lang="fa" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.12);">FA</button>
+                <button type="button" class="lang-btn" data-lang="ps" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.12);">PS</button>
+                <button type="button" class="lang-btn" data-lang="en" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.12);">EN</button>
+            </div>
+
+            <a href="#home" onclick="toggleMobileMenu()" data-i18n="navHome"><i class="fas fa-home"></i> صفحه اصلی</a>
+            <a href="#about" onclick="toggleMobileMenu()" data-i18n="navAbout"><i class="fas fa-info-circle"></i> درباره ما</a>
+
+            <div class="mobile-accordion" id="mobOrg">
+                <button class="mobile-accordion-btn" type="button" aria-expanded="false" aria-controls="mobOrgPanel">
+                    <span class="left"><i class="fas fa-sitemap"></i> <span data-i18n="navOrg">تشکیلات دانشگاه</span></span>
+                    <i class="fas fa-chevron-down chev"></i>
+                </button>
+                <div class="mobile-accordion-panel" id="mobOrgPanel">
+                    <a href="#org-chart" onclick="toggleMobileMenu()"><i class="fas fa-user-tie"></i> <span data-i18n="orgPresident">رئیس و معاونین</span></a>
+                    <a href="#board-members" onclick="toggleMobileMenu()"><i class="fas fa-users"></i> <span data-i18n="orgBoard">هیأت امنا</span></a>
+                    <a href="#faculty-heads" onclick="toggleMobileMenu()"><i class="fas fa-graduation-cap"></i> <span data-i18n="orgHeads">رؤسای دانشکده‌ها</span></a>
+                </div>
+            </div>
+
+            <div class="mobile-accordion" id="mobFac">
+                <button class="mobile-accordion-btn" type="button" aria-expanded="false" aria-controls="mobFacPanel">
+                    <span class="left"><i class="fas fa-university"></i> <span data-i18n="navFaculties">دانشکده‌ها</span></span>
+                    <i class="fas fa-chevron-down chev"></i>
+                </button>
+                <div class="mobile-accordion-panel" id="mobFacPanel">
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-gavel"></i> <span data-i18n="facLaw">حقوق و علوم سیاسی</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-laptop-code"></i> <span data-i18n="facCS">کمپیوتر ساینس</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-chalkboard-teacher"></i> <span data-i18n="facEdu">تعلیم و تربیت</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-book"></i> <span data-i18n="facPhilosophy">فلسفه و علوم اسلامی</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-users"></i> <span data-i18n="facSocial">علوم اجتماعی</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-female"></i> <span data-i18n="facWomen">مطالعات زنان</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-quran"></i> <span data-i18n="facSharia">شرعیات</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-chart-line"></i> <span data-i18n="facEconomy">اقتصاد</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-language"></i> <span data-i18n="facLang">زبان و ادبیات</span></a>
+                    <a href="#faculties" onclick="toggleMobileMenu()"><i class="fas fa-newspaper"></i> <span data-i18n="facJournalism">ژورنالیزم</span></a>
+                </div>
+            </div>
+
+            <a href="#registration" onclick="toggleMobileMenu()" data-i18n="navRegistration"><i class="fas fa-user-plus"></i> ثبت‌نام</a>
+            <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navContact"><i class="fas fa-phone"></i> تماس با ما</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-badge">
+            <i class="fas fa-star"></i>
+            <span data-i18n="heroEstablished">تأسیس 1402 - 2023</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">دانشگاه بین‌المللی رایان</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          آموزشی بی‌مرز، ساختن آینده‌ای روشن، بر پایه‌ی اصالت علمی و ارزش‌های متعالی،  افقی گسترده برای پژوهندگان، اندیشمندان و نخبگانی که آبادانی جامعه و تعالی انسان را می‌سازند.
+        </p>
+        <p class="hero-highlight" data-i18n="heroFreeWomen"><i class="fas fa-gift"></i> ثبت‌نام برای بانوان در مقطع لیسانس کاملاً رایگان</p>
+
+        <div class="hero-buttons">
+            <a href="#registration" class="btn-primary" data-i18n="heroRegister"><i class="fas fa-user-plus"></i> ثبت‌نام کنید</a>
+            <a href="#about" class="btn-outline" data-i18n="heroAbout"><i class="fas fa-info-circle"></i> درباره دانشگاه</a>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">+400</div>
+                <div class="stat-label"><i class="fas fa-chalkboard-teacher"></i> <span data-i18n="statFaculty">کادر علمی</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+2000</div>
+                <div class="stat-label"><i class="fas fa-users"></i> <span data-i18n="statStudents">دانشجو</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label"><i class="fas fa-university"></i> <span data-i18n="statFaculties">دانشکده</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+100</div>
+                <div class="stat-label"><i class="fas fa-user-tie"></i> <span data-i18n="statStaff">کادر اداری</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (MOVED ABOVE ABOUT) -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-wrap">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span class="section-badge"><i class="fas fa-images"></i></span>
+                <!-- changed text as requested -->
+                <h2 class="section-title" data-i18n="galleryTitle">دانشگاه بین المللی رایان</h2>
+                <p class="section-subtitle" data-i18n="gallerySub">بهترین دانشگاه</p>
+            </div>
+
+            <div class="gallery-stack" aria-label="Gallery Slideshow">
+                <div class="slide active"><img src="images/khan4.jpeg" alt="گالری 1" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/khan4.jpeg" alt="گالری 2" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/khan1.jpeg" alt="گالری 3" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/jan.jpeg" alt="گالری 4" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/jan1.jpeg" alt="گالری 5" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/poster1.jpeg" alt="گالری 6" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/king7.jpeg" alt="گالری 7" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/king.jpg" alt="گالری 8" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/king1.jpg" alt="گالری 9" /><div class="overlay"></div></div>
+                <div class="slide"><img src="images/king9.jpeg" alt="گالری 10" /><div class="overlay"></div></div>
+            </div>
+
+            <div class="gallery-controls">
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <button class="gallery-btn" type="button" id="prevSlide"><i class="fas fa-chevron-right"></i> <span data-i18n="galleryPrev">قبلی</span></button>
+                    <button class="gallery-btn" type="button" id="nextSlide"><span data-i18n="galleryNext">بعدی</span> <i class="fas fa-chevron-left"></i></button>
+                </div>
+                <div class="gallery-dots" id="galleryDots" aria-label="Gallery Dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="org-section" id="about">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <span class="section-badge"><i class="fas fa-info-circle"></i> <span data-i18n="aboutBadge">درباره ما</span></span>
+                <h2 class="section-title" data-i18n="aboutTitle">دانشگاه بین‌المللی رایان</h2>
+                <p class="section-subtitle">RAYAN INTERNATIONAL UNIVERSITY</p>
+            </div>
+
+            <div class="about-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                <div style="text-align: right;">
+                    <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--accent-blue); margin-bottom: 1rem;" data-i18n="aboutGoalTitle">هدف دانشگاه</h3>
+                    <p style="color: #374151; line-height: 2; text-align: justify;" data-i18n="aboutGoalP1">
+                        دانشگاه بین‌المللی رایان با هدف خدمت‌گذاری به جامعه علمی کشور مصمم است تا مطابق شرایط داخلی کشور و استانداردهای آکادمیک، زمینه آموزش عالی را به‌گونه آنلاین فراهم ساخته و زمینه‌سازی برای تعامل مؤثر اندیشمندان جهان و نخبگان جهان اسلام و نهادهای علمی بین‌المللی فعال در حوزه‌های دانشی مختلف را داشته باشد.
+                    </p>
+                    <p style="color: #374151; line-height: 2; margin-top: 1rem; text-align: justify;" data-i18n="aboutGoalP2">
+                        این دانشگاه با تبعیت از پلان استراتژیک و پالیسی‌های وزارت تحصیلات عالی افغانستان و مراکز علمی و آکادمیک بین المللی با هدف تحولات بنیادین در حوزه دانش و پژوهش، برنامه‌های خود را عیار نموده و تا کنون خدماتی در خور و شایسته‌ای را انجام داده است.
+                    </p>
+                </div>
+
+                <div class="about-image" style="border-radius: 20px; overflow: hidden; height: 350px;">
+                    <img src="images/poster1.jpeg" alt="ساختمان دانشگاه" style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organization Chart Section -->
+    <section class="org-section" id="org-chart" style="background: linear-gradient(180deg, #f5f9fb 0%, #e8f4f8 100%);">
+        <div class="org-chart-title">
+            <span class="section-badge" style="background: var(--primary-dark);"><i class="fas fa-sitemap"></i></span>
+            <h2 class="section-title" data-i18n="orgTitle">تشکیلات دانشگاه بین‌المللی رایان</h2>
+        </div>
+
+        <div class="president-card">
+            <img src="images/Ahmad Saadat.jpg" alt="دکتر احمد سعادت" class="member-photo" />
+            <!-- FIX: name now changes with language -->
+            <h4 data-i18n="personPresidentName">دکتر احمد سعادت</h4>
+            <p style="color: #666;" data-i18n="orgPresidentRole">رئیس دانشگاه</p>
+        </div>
+
+        <div class="team-grid-section">
+            <h3 class="team-grid-title" data-i18n="orgDeputies">معاونین دانشگاه</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="images/Rahimi.jpeg" alt="دکتر محمدرضا رحیمی" class="member-photo" />
+                    <h5 data-i18n="personDep1Name">دکتر محمدرضا رحیمی</h5>
+                    <p data-i18n="dep1">معاون علمی دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Arzu Noori.jpeg" alt="انجنیر آرزو نوری" class="member-photo" />
+                    <h5 data-i18n="personDep2Name">انجنیر آرزو نوری</h5>
+                    <p data-i18n="dep2">معاون امور محصلان</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Safdari.jpeg" alt="استاد صفدری" class="member-photo" />
+                    <h5 data-i18n="personDep3Name">استاد صفدری</h5>
+                    <p data-i18n="dep3">معاون اداری دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Zahra Noori.jpeg" alt="دکتر زهره نوری" class="member-photo" />
+                    <h5 data-i18n="personDep4Name">دکتر زهره نوری</h5>
+                    <p data-i18n="dep4">معاون امور مالی</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Iqbali.jpg" alt="دکتر محمدطاهر اقبالی" class="member-photo" />
+                    <h5 data-i18n="personDep5Name">دکتر محمدطاهر اقبالی</h5>
+                    <p data-i18n="dep5">معاون فرهنگی دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Amin.jpeg" alt="استاد فایقه امین" class="member-photo" />
+                    <h5 data-i18n="personDep6Name">استاد فایقه امین</h5>
+                    <p data-i18n="dep6">معاون امور بین‌الملل</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Asif Maroof.jpg" alt="استاد اصف معروف" class="member-photo" />
+                    <h5 data-i18n="personDep7Name">استاد اصف معروف</h5>
+                    <p data-i18n="dep7">معاون پژوهش</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-grid-section" id="board-members">
+            <h3 class="team-grid-title" data-i18n="boardTitle">اعضای هیأت امنای دانشگاه</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="images/Hamida Allah Mofid.jpg" alt="دکتر حمیدالله مفید" class="member-photo" />
+                    <h5 data-i18n="personBoard1Name">دکتر حمیدالله مفید</h5>
+                    <p data-i18n="board1">رئیس هیأت امنا</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Parvad Shahian.jpg" alt="پروفیسور پورد شاهیان" class="member-photo" />
+                    <h5 data-i18n="personBoard2Name">پروفیسور پورد شاهیان</h5>
+                    <p data-i18n="board2">عضو هیأت امنا</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Gholam Mohammad Fada.jpg" alt="انجنیر غلام محمد فدا" class="member-photo" />
+                    <h5 data-i18n="personBoard3Name">انجنیر غلام محمد فدا</h5>
+                    <p data-i18n="board3">عضو هیأت امنا دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Massoud Bakhtiari.jpg" alt="دکتر مسعود باختری" class="member-photo" />
+                    <h5 data-i18n="personBoard4Name">دکتر مسعود باختری</h5>
+                    <p data-i18n="board4">عضو هیأت امنا دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Leila Abadi.jpg" alt="استاد لیلا عبادی" class="member-photo" />
+                    <h5 data-i18n="personBoard5Name">استاد لیلا عبادی</h5>
+                    <p data-i18n="board5">عضو هیأت امنا دانشگاه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Abdul Razzaq Luqman.jpg" alt="دکتر عبدالرزاق لقمان" class="member-photo" />
+                    <h5 data-i18n="personBoard6Name">دکتر عبدالرزاق لقمان</h5>
+                    <p data-i18n="board6">عضو سازمان همکاری اسلامی</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-grid-section" id="faculty-heads">
+            <h3 class="team-grid-title" data-i18n="headsTitle">رؤسای دانشکده‌های دانشگاه</h3>
+            <div class="faculty-heads-grid">
+                <div class="team-member">
+                    <img src="images/Zabihullah Muradi.jpeg" alt="دکتر ذبیح الله مرادی" class="member-photo" />
+                    <h5 data-i18n="personHead1Name">دکتر ذبیح الله مرادی</h5>
+                    <p data-i18n="head1">رئیس دانشکده حقوق و علوم سیاسی</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/karimi.jpg" alt="انجنیر فریدون کریمی" class="member-photo" />
+                    <h5 data-i18n="personHead5Name">انجنیر فریدون کریمی</h5>
+                    <p data-i18n="head5">رئیس دانشکده کمپیوتر ساینس</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/Waheedullah Farqiar.jpeg" alt="قضاوتمل وحیدالله فرقانیار" class="member-photo" />
+                    <h5 data-i18n="personHead3Name">قضاوتمل وحیدالله فرقانیار</h5>
+                    <p data-i18n="head3">رئیس دانشکده شرعیات</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Rohina Ghiyasi.jpeg" alt="استاد روحینا غیاثی" class="member-photo" />
+                    <h5 data-i18n="personHead4Name">استاد روحینا غیاثی</h5>
+                    <p data-i18n="head4">رئیس دانشکده تعلیم و تربیه</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/Kehgaday.jpg" alt="پروفیسور کهگدای" class="member-photo" />
+                    <h5 data-i18n="personHead2Name">پروفیسور کهگدای</h5>
+                    <p data-i18n="head2">رئیس دانشکده ژورنالیزم</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/Muhammad Iqbal Mohammadi.jpeg" alt="استاد محمدجلال محمدی" class="member-photo" />
+                    <h5 data-i18n="personHead6Name">استاد محمدجلال محمدی</h5>
+                    <p data-i18n="head6">رئیس دانشکده اقتصاد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div style="text-align: center;">
+            <span class="section-badge"><i class="fas fa-lightbulb"></i> <span data-i18n="whyBadge">چرا دانشگاه رایان؟</span></span>
+            <h2 class="section-title" data-i18n="whyTitle">مزایای تحصیل در دانشگاه رایان</h2>
+            <p class="section-subtitle" data-i18n="whySub">دانشگاهی که تحصیل در آن فرصتی برای ساختن آینده‌ای بهتر است</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-gift"></i></div>
+                <h3 data-i18n="benefit1Title">فیس رایگان</h3>
+                <p data-i18n="benefit1Text">تحصیل رایگان برای بانوان در مقطع لیسانس</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-globe"></i></div>
+                <h3 data-i18n="benefit2Title">رویکرد بین‌المللی</h3>
+                <p data-i18n="benefit2Text">همکاری با دانشگاه‌های معتبر بین‌المللی و تبادل دانشجو</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-book-open"></i></div>
+                <h3 data-i18n="benefit3Title">برنامه‌های متنوع</h3>
+                <p data-i18n="benefit3Text">10 دانشکده با رشته‌های مختلف در مقاطع لیسانس و ماستری</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3 data-i18n="benefit4Title">اساتید برجسته</h3>
+                <p data-i18n="benefit4Text">کادر علمی با مدرک دکتری و ماستری از دانشگاه‌های معتبر جهان</p>
+            </div>
+        </div>
+
+        <div class="stats-blue-section">
+            <h2 class="stats-blue-title" data-i18n="glanceTitle">دانشگاه رایان در یک نگاه</h2>
+            <p class="stats-blue-subtitle" data-i18n="glanceSub">آماری از دستاوردهای دانشگاه بین‌المللی رایان</p>
+
+            <div class="stats-blue-grid">
+                <div class="stat-blue-card">
+                    <div class="stat-blue-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="stat-blue-number">+400</div>
+                    <div class="stat-blue-label" data-i18n="glance1">کادر علمی متخصص</div>
+                </div>
+                <div class="stat-blue-card">
+                    <div class="stat-blue-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-blue-number">+2000</div>
+                    <div class="stat-blue-label" data-i18n="glance2">دانشجوی فعال</div>
+                </div>
+                <div class="stat-blue-card">
+                    <div class="stat-blue-icon"><i class="fas fa-university"></i></div>
+                    <div class="stat-blue-number">10</div>
+                    <div class="stat-blue-label" data-i18n="glance3">دانشکده تخصصی</div>
+                </div>
+                <div class="stat-blue-card">
+                    <div class="stat-blue-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-blue-number">+100</div>
+                    <div class="stat-blue-label" data-i18n="glance4">کادر اداری</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission-section">
+        <div class="vm-grid">
+            <div class="vm-card vision">
+                <h3><i class="fas fa-eye"></i> <span data-i18n="visionTitle">دیدگاه</span></h3>
+                <p data-i18n="visionText">
+                    آموزش و پرورش نسل جوان در محیط علمی و اخلاقی با کیفیت در تمام سطوح برای خدمت به انسانیت و میل به توسعه اجتماعی، اقتصادی و فرهنگی پایدار، حضور فعال در عرصه بین‌المللی، علم و فناوری برای دستیابی به سعادت بشری
+                </p>
+            </div>
+            <div class="vm-card mission">
+                <h3><i class="fas fa-bullseye"></i> <span data-i18n="missionTitle">ماموریت</span></h3>
+                <p data-i18n="missionText">
+                    آموزش افغانستانی‌ها و پژوهش‌های علمی، تولید علم، تکنولوژی، پرورش دانشمندانی خلاق و متعهد که بتوانند، فارغ از تعصبات مذهبی، منطقوی، قومی و زبانی در آبادانی کشور و ارائه خدمات به بشریت نقش داشته باشند
+                </p>
+            </div>
+        </div>
+
+        <div class="vision-2030">
+            <div class="vision-2030-header">
+                <h2 data-i18n="v2030Title">چشم‌انداز تا سال 2030</h2>
+                <i class="fas fa-rocket" style="font-size: 2rem; background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 12px;"></i>
+            </div>
+            <p data-i18n="v2030Text">
+دانشگاه بین‌المللی رایان در افق 2030، به عنوان یکی از دانشگاه‌های نمونه در منطقه و کانونی پیشرو و تأثیرگذار در آموزش عالی مجازی تبدیل شده است که با ارائه آموزش کیفی و بی‌نظیر، دانشجویان و بخصوص بانوان دانش‌بنیان، متخصص و امیدوار را پرورش می‌دهد تا نه تنها آینده شخصی خود، بلکه چهره اجتماعی و اقتصادی افغانستان و منطقه را دگرگون سازند.</p>
+
+            <div class="vision-2030-cards">
+                <div class="v2030-card"><i class="fas fa-award"></i><h4 data-i18n="v2030Card1">دانشگاه نمونه منطقه</h4></div>
+                <div class="v2030-card"><i class="fas fa-globe-asia"></i><h4 data-i18n="v2030Card2">شبکه جهانی علمی</h4></div>
+                <div class="v2030-card"><i class="fas fa-flask"></i><h4 data-i18n="v2030Card3">پژوهش و توسعه</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section" id="registration">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <span class="section-badge" style="background: #10b981;"><i class="fas fa-user-plus"></i></span>
+            <h2 class="section-title" data-i18n="regTitle">ثبت‌نام در دانشگاه</h2>
+            <p class="section-subtitle" data-i18n="regSub">روش‌های ثبت‌نام در دانشگاه بین‌المللی رایان</p>
+        </div>
+
+        <div class="registration-info">
+            <div class="registration-steps">
+                <h4><i class="fas fa-file-alt"></i> <span data-i18n="regMethod1Title">روش اول: دریافت فرم دستی</span></h4>
+                <p data-i18n="regMethod1Text">
+                    فرم ثبت‌نام را از کانال تلگرام: @Rayaniuni یا کانال واتساپ: کانال واتساپ دانشگاه دریافت و پس از تکمیل به ایمیل آدرس: saberahaidari.afgwomenedu@gmail.com ارسال نمایید.
+                </p>
+                <p style="margin-top:-0.5rem;">
+                    <a href="https://t.me/Rayaniuni" target="_blank">@Rayaniuni</a>
+                    |
+                    <a href="https://whatsapp.com/channel/0029VbBpVkyKQuJGPR5L3B3m" target="_blank">کانال واتساپ دانشگاه</a>
+                    |
+                    <a href="mailto:saberahaidari.afgwomenedu@gmail.com">saberahaidari.afgwomenedu@gmail.com</a>
+                </p>
+            </div>
+
+            <div class="registration-steps">
+                <h4><i class="fas fa-link"></i> <span data-i18n="regMethod2Title">روش دوم: ثبت‌نام آنلاین از طریق لینک مستقیم</span></h4>
+                <p data-i18n="regMethod2Text">شما می‌توانید از طریق لینک‌های زیر مستقیماً در دانشکده مورد نظر ثبت‌نام نمایید:</p>
+            </div>
+
+            <h3 style="color: var(--accent-blue); margin: 2rem 0 1rem; text-align: right; font-weight:900;">
+                <i class="fas fa-graduation-cap"></i> <span data-i18n="regBachelorLinks">لینک ثبت‌نام مقطع لیسانس</span>
+            </h3>
+
+            <!-- FIX: Faculty card titles and link labels now translated -->
+            <div class="faculty-reg-grid">
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-gavel"></i> <span data-i18n="regFacLawTitle">دانشکده حقوق و علوم سیاسی</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/mXdevwKNTa5Ek8gY7" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/ibBfSmRE7dLfNr819" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-laptop-code"></i> <span data-i18n="regFacCSTitle">دانشکده کمپیوتر ساینس</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/AsWMUHgqubB8xUQNA" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-chalkboard-teacher"></i> <span data-i18n="regFacEduTitle">دانشکده تعلیم و تربیت</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/G3p9xHfdjs3YR7x26" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/muZ5XXKGcpJGA2Ku8" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-book"></i> <span data-i18n="regFacPhilosophyTitle">دانشکده فلسفه و علوم اسلامی</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/WirY2Lr1sqHsjkaf9" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/HBQaB9PtakLj7T1u5" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-users"></i> <span data-i18n="regFacSocialTitle">دانشکده علوم اجتماعی</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/TvaKgvBWVMFAJQiZ9" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-female"></i> <span data-i18n="regFacWomenTitle">دانشکده مطالعات زنان</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/mTm2uGca1ZbGChSE8" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-language"></i> <span data-i18n="regFacLangTitle">دانشکده زبان و ادبیات</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/6jSAMbXc9EbbzxBQA" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/DLDc5M7CKz1akv6h8" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-chart-line"></i> <span data-i18n="regFacEconomyTitle">دانشکده اقتصاد</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/3QVf5KbqVn74YBZp9" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/hP6Mu4qcezUdqQex7" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-quran"></i> <span data-i18n="regFacShariaTitle">دانشکده شرعیات</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/o22mrFxGTRvtmQys8" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/CLvS5GudS6rxoWYdA" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+                <div class="faculty-reg-card">
+                    <h5><i class="fas fa-newspaper"></i> <span data-i18n="regFacJournalismTitle">دانشکده ژورنالیزم</span></h5>
+                    <div class="reg-links">
+                        <a href="https://forms.gle/gFMLGFx4Kv47U3gs8" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeBachelor">لیسانس</span></a>
+                        <a href="https://forms.gle/2GGYWwt9CTidQLah8" target="_blank" class="masters"><i class="fas fa-external-link-alt"></i> <span data-i18n="degreeMaster">ماستری</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculties Section -->
+    <section class="faculties-section" id="faculties">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <span class="section-badge"><i class="fas fa-university"></i></span>
+            <h2 class="section-title" data-i18n="facTitle">دانشکده‌ها و رشته‌های تحصیلی</h2>
+            <p class="section-subtitle" data-i18n="facSub">10 دانشکده با رشته‌های متنوع در مقاطع لیسانس و ماستری</p>
+        </div>
+
+        <div class="faculties-grid">
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h4 data-i18n="f1">دانشکده تعلیم و تربیت</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f1p1">آموزش و پرورش - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-laptop-code"></i></div>
+                <h4 data-i18n="f2">دانشکده کمپیوتر ساینس</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f2p1">سافتویر انجنیری - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-gavel"></i></div>
+                <h4 data-i18n="f3">دانشکده حقوق و علوم سیاسی</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f3p1">حقوق خصوصی - لیسانس و ماستری</span></span>
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f3p2">حقوق جزا - لیسانس و ماستری</span></span>
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f3p3">علوم سیاسی - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-female"></i></div>
+                <h4 data-i18n="f4">دانشکده مطالعات زنان</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f4p1">مطالعات زنان - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-users"></i></div>
+                <h4 data-i18n="f5">دانشکده علوم اجتماعی</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f5p1">روانشناسی - لیسانس و ماستری</span></span>
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f5p2">علوم اجتماعی - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-book"></i></div>
+                <h4 data-i18n="f6">دانشکده فلسفه و علوم اسلامی</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f6p1">فلسفه - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-quran"></i></div>
+                <h4 data-i18n="f7">دانشکده شرعیات</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f7p1">فقه و اصول - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-chart-line"></i></div>
+                <h4 data-i18n="f8">دانشکده اقتصاد</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f8p1">اقتصاد - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-language"></i></div>
+                <h4 data-i18n="f9">دانشکده زبان و ادبیات</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f9p1">زبان و ادبیات فارسی دری - لیسانس و ماستری</span></span>
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f9p2">زبان انگلیسی - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-icon"><i class="fas fa-newspaper"></i></div>
+                <h4 data-i18n="f10">دانشکده ژورنالیزم</h4>
+                <div class="faculty-programs">
+                    <span class="faculty-program"><i class="fas fa-circle"></i> <span data-i18n="f10p1">ژورنالیزم - لیسانس و ماستری</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2 data-i18n="ctaTitle">آماده شروع سفر علمی خود هستید؟</h2>
+        <p data-i18n="ctaP1">به جمع 2000 دانشجو و 400 کادر علمی متخصص دانشگاه بین‌المللی رایان بپیوندید</p>
+        <p class="cta-highlight" data-i18n="ctaWomen">ویژه بانوان: ثبت‌نام در مقطع لیسانس کاملاً رایگان</p>
+
+        <div class="cta-buttons">
+            <a href="#contact" class="btn-primary" style="background: white; color: var(--primary-dark);" data-i18n="navContact">تماس با ما</a>
+            <a href="#registration" class="btn-outline" style="border-color: white; color: rgb(0, 0, 0);" data-i18n="heroRegister"><i class="fas fa-user-plus"></i> ثبت‌نام کنید</a>
+        </div>
+
+        <div class="cta-features">
+            <span class="cta-feature"><i class="fas fa-check-circle"></i> <span data-i18n="ctaF1">اساتید برجسته</span></span>
+            <span class="cta-feature"><i class="fas fa-check-circle"></i> <span data-i18n="ctaF2">مدرک معتبر</span></span>
+            <span class="cta-feature"><i class="fas fa-check-circle"></i> <span data-i18n="ctaF3">آموزش آنلاین</span></span>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h2 class="section-title" data-i18n="contactTitle">تماس با ما</h2>
+            <p class="section-subtitle" data-i18n="contactSub">برای اطلاعات بیشتر، ثبت‌نام یا هرگونه سؤال، با ما در تماس باشید</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4 data-i18n="contactAddressTitle">آدرس دانشگاه</h4>
+                        <p data-i18n="contactAddressValue">افغانستان، کابل</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4 data-i18n="contactPhoneTitle">شماره تماس</h4>
+                        <a href="tel:+989126526152" dir="ltr">+98 912 652 6152</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4 data-i18n="contactEmailTitle">ایمیل</h4>
+                        <a href="mailto:saberahaidari.afgwomenedu@gmail.com">saberahaidari.afgwomenedu@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-share-alt"></i></div>
+                    <div>
+                        <h4 data-i18n="contactSocialTitle">شبکه‌های اجتماعی</h4>
+                        <div class="social-links">
+                            <a href="https://t.me/Rayaniuni" target="_blank" class="social-link"><i class="fab fa-telegram"></i> <span data-i18n="socialTelegram">کانال تلگرام</span></a>
+                            <a href="https://whatsapp.com/channel/0029VbBpVkyKQuJGPR5L3B3m" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i> <span data-i18n="socialWhatsApp">کانال واتساپ</span></a>
+                            <a href="https://www.facebook.com/profile.php?id=61584520448272" target="_blank" class="social-link"><i class="fab fa-facebook"></i> <span data-i18n="socialFacebook">صفحه فیسبوک</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="women-banner">
+                    <h4 data-i18n="womenBannerTitle">ثبت‌نام رایگان برای بانوان</h4>
+                    <p data-i18n="womenBannerText">ثبت‌نام برای بانوان در مقطع لیسانس کاملاً رایگان می‌باشد</p>
+                    <button onclick="location.href='#registration'" data-i18n="womenBannerBtn">ثبت‌نام کنید</button>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 data-i18n="formTitle">پیام خود را ارسال کنید</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label><span>*</span> <span data-i18n="formName">نام و نام خانوادگی</span></label>
+                        <input type="text" id="fullName" placeholder="نام کامل خود را وارد کنید" required />
+                    </div>
+                    <div class="form-group">
+                        <label><span>*</span> <span data-i18n="formEmail">ایمیل</span></label>
+                        <input type="email" id="email" placeholder="example@email.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="formPhone">شماره تماس</label>
+                        <input type="tel" id="phone" placeholder="+93 XXX XXX XXX" />
+                    </div>
+                    <div class="form-group">
+                        <label><span>*</span> <span data-i18n="formSubject">موضوع</span></label>
+                        <input type="text" id="subject" placeholder="موضوع پیام خود را بنویسید" required />
+                    </div>
+                    <div class="form-group">
+                        <label><span>*</span> <span data-i18n="formMessage">پیام</span></label>
+                        <textarea id="message" placeholder="پیام خود را اینجا بنویسید..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="formSubmit">ارسال پیام از طریق واتساپ</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="images/logo.jpeg" alt="لوگو دانشگاه رایان" />
+                </div>
+                <p data-i18n="footerAbout">دانشگاه بین‌المللی رایان با رویکرد اسلامی و علمی به پرورش نسلی از دانشمندان و محققان مسئولیت‌پذیر می‌پردازد</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/profile.php?id=61584520448272" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://t.me/Rayaniuni" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://whatsapp.com/channel/0029VbBpVkyKQuJGPR5L3B3m" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:saberahaidari.afgwomenedu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-i18n="footerQuick">لینک‌های سریع</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="navHome">صفحه اصلی</a></li>
+                    <li><a href="#about" data-i18n="navAbout">درباره ما</a></li>
+                    <li><a href="#org-chart" data-i18n="navOrg">تشکیلات دانشگاه</a></li>
+                    <li><a href="#faculties" data-i18n="navFaculties">دانشکده‌ها</a></li>
+                    <li><a href="#registration" data-i18n="navRegistration">ثبت‌نام</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-i18n="footerSelected">دانشکده‌های منتخب</h4>
+                <ul>
+                    <li><a href="#faculties" data-i18n="facLaw">حقوق و علوم سیاسی</a></li>
+                    <li><a href="#faculties" data-i18n="facCS">کمپیوتر ساینس</a></li>
+                    <li><a href="#faculties" data-i18n="facEdu">تعلیم و تربیت</a></li>
+                    <li><a href="#faculties" data-i18n="facSocial">علوم اجتماعی</a></li>
+                    <li><a href="#faculties" data-i18n="facJournalism">ژورنالیزم</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-i18n="footerContact">تماس با ما</h4>
+                <div class="footer-contact-item">
+                    <span data-i18n="contactAddressValue">افغانستان، کابل</span>
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="footer-contact-item">
+                    <span dir="ltr">+98 912 652 6152</span>
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="footer-contact-item">
+                    <a href="https://t.me/Rayaniuni" target="_blank" style="color: rgba(255,255,255,0.75);" data-i18n="socialTelegram">کانال تلگرام</a>
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="footer-contact-item">
+                    <a href="https://whatsapp.com/channel/0029VbBpVkyKQuJGPR5L3B3m" target="_blank" style="color: rgba(255,255,255,0.75);" data-i18n="socialWhatsApp">کانال واتساپ</a>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p data-i18n="footerMadeBy">ساخته شده توسط: انجنیر فریدون کریمی ریس دانشکده کمپیوتر ساینس</p>
+            <div>
+                <a href="#" data-i18n="footerRules">قوانین و مقررات</a>
+                <span style="margin: 0 0.5rem;">|</span>
+                <a href="#" data-i18n="footerPrivacy">نشر حفظ این ویب سایت برای دانشگاه است کسی حق نشر ندارد</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/989126526152" class="whatsapp-btn" target="_blank" title="تماس با ما در واتساپ" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js">
+ 
+    </script>
+</body>
+</html>
